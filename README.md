@@ -1,5 +1,7 @@
 # Simulador de planificación de procesos de corto plazo
 
+[![Pruebas](https://github.com/bgonzalezc/Planificador-de-procesos/actions/workflows/pruebas.yml/badge.svg)](https://github.com/bgonzalezc/Planificador-de-procesos/actions/workflows/pruebas.yml)
+
 Simulador por consola en Python 3 (solo biblioteca estándar).
 Algoritmos disponibles: **FIFO**, **SJF** (no apropiativo), **SRTF** (apropiativo) y
 **Round Robin** y **prioridades no apropiativo**. Incluye el estado **Bloqueado** por eventos de E/S.
@@ -31,7 +33,7 @@ Comparación de los algoritmos sobre el mismo caso (en unidades de tiempo; menor
 | Round Robin (q=4) | 22.80 | 28.10 | 13.20 |
 | Prioridades | 20.50 | 25.80 | 20.40 |
 
-El proyecto incluye **82 pruebas automatizadas** (`unittest`) y las evidencias completas de cada algoritmo están en [`evidencias/`](evidencias/resumen.md).
+El proyecto incluye **82 pruebas automatizadas** (`unittest`), que GitHub Actions ejecuta en cada push con Python 3.11, 3.12 y 3.13, y las evidencias completas de cada algoritmo están en [`evidencias/`](evidencias/resumen.md).
 
 ## Integrantes
 
