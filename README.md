@@ -4,6 +4,35 @@ Simulador por consola en Python 3 (solo biblioteca estándar).
 Algoritmos disponibles: **FIFO**, **SJF** (no apropiativo), **SRTF** (apropiativo) y
 **Round Robin** y **prioridades no apropiativo**. Incluye el estado **Bloqueado** por eventos de E/S.
 
+## Vista rápida
+
+Diagrama de Gantt real generado por el simulador para el caso base de 10 procesos con **SRTF** (P3 se bloquea por E/S y `--` marca la CPU ociosa):
+
+```text
+ DIAGRAMA GANTT (SRTF)
++----+------------+------+----+----+------+------------+---------------+------------------+
+| P1 |     P2     |  P5  | P7 | P9 |  P7  |    P10     |       P4      |        P6        |
++----+------------+------+----+----+------+------------+---------------+------------------+
+0    1            5      7    8    9      11           15              20                 26
++---------------------+---------------------+---------+------------+------------------+
+|          P1         |          P8         |    P3   |     --     |        P3        |
++---------------------+---------------------+---------+------------+------------------+
+26                    33                    40        43           47                 53
+```
+
+Comparación de los algoritmos sobre el mismo caso (en unidades de tiempo; menor es mejor):
+
+| Algoritmo | Espera promedio | Retorno promedio | Respuesta promedio |
+|---|---|---|---|
+| FIFO | 19.20 | 24.50 | 16.80 |
+| SJF | 13.70 | 19.00 | 13.70 |
+| **SRTF** | **12.10** | **17.40** | **9.50** |
+| Round Robin (q=3) | 24.80 | 30.10 | 10.40 |
+| Round Robin (q=4) | 22.80 | 28.10 | 13.20 |
+| Prioridades | 20.50 | 25.80 | 20.40 |
+
+El proyecto incluye **82 pruebas automatizadas** (`unittest`) y las evidencias completas de cada algoritmo están en [`evidencias/`](evidencias/resumen.md).
+
 ## Integrantes
 
 | Integrante | Responsabilidad |
